@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 use App\Models\CarouselItems;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Requests\CarouselItemsRequest;
 
 class CarouselItemsController extends Controller
 {
@@ -18,9 +19,12 @@ class CarouselItemsController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CarouselItemsRequest $request)
     {
-        //
+       $validated = $request->validated();
+       $carouselItems = CarouselItems::create($validated);
+
+        return $carouselItems;
     }
 
     /**
@@ -44,6 +48,10 @@ class CarouselItemsController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $CarouselItem = CarouselItems::findOrFail($id);
+
+        $CarouselItem->delete();
+
+        return response()->json(['message' => 'Carousel item deleted successfully']);
     }
 }
