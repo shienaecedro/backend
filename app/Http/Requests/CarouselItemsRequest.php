@@ -23,7 +23,7 @@ class CarouselItemsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'carousel_item_titel' => 'string|max:255',
+            'carousel_item_title' => 'string|max:255',
             'image_path' => 'string|max:255',
             'description' => 'string|nullable|max:255',
             'user_id' => 'required|integer|exists:users,id'
