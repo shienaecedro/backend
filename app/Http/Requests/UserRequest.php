@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Route; //Import the Route facade to access the current route information
 
 class UserRequest extends FormRequest
 {
@@ -22,10 +23,25 @@ class UserRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'name' => 'required', 'string', 'max:255',
-            'email' => 'required', 'string', 'email', 'max:255', 'unique:users',
-            'password' => 'required', 'string', 'min:8', 'confirmed',
-        ];
+        if(Route::is('user.store')) {
+            return [
+                'name' => 'required|string|max:255',
+                'email' => 'required|string|email|max:255|unique:users',
+                'password' => 'required|string|min:8|confirmed',
+            ];
+        } elseif(Route::is('user.update')) {
+            return [
+                'name' => 'required|string|max:255',
+            ];
+        } elseif(Route::is('user.email')) {
+            return [
+                'email' => 'required|string|email|max:255',
+            ];
+        } elseif(Route::is('user.password')) {
+            return [
+                'password' => 'required|string|min:8|confirmed',
+            ];
+        }
+        return [];
     }
 }
