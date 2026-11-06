@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Api;
+
 use App\Models\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -24,7 +25,8 @@ class UserController extends Controller
     {
         $validated = $request->validated();
 
-        $validate['password'] = Hash::make($validated['password']); // Encrypt the password before storing it in the database
+        // Fixed: Use $validated (with a 'd') and hash the password properly
+        $validated['password'] = Hash::make($validated['password']); 
 
         $user = User::create($validated);
 
@@ -37,7 +39,6 @@ class UserController extends Controller
     public function show(Request $request, string $id)
     {
         return User::findOrFail($id);
-
     }
 
     /**
@@ -45,7 +46,8 @@ class UserController extends Controller
      */
     public function update(UserRequest $request, string $id)
     {
-        $user = User::findorFail($id);
+    
+        $user = User::findOrFail($id);
 
         $validated = $request->validated();
 
@@ -56,13 +58,13 @@ class UserController extends Controller
         return $user;
     }
 
-    
     /**
      * Update email of the specified resource in storage.
      */
     public function email(UserRequest $request, string $id)
     {
-        $user = User::findorFail($id);
+    
+        $user = User::findOrFail($id);
 
         $validated = $request->validated();
 
@@ -78,11 +80,12 @@ class UserController extends Controller
      */
     public function password(UserRequest $request, string $id)
     {
-        $user = User::findorFail($id);
+        
+        $user = User::findOrFail($id);
 
         $validated = $request->validated();
 
-        $user->password = $validated['password'];
+        $user->password = Hash::make($validated['password']);
 
         $user->save();
 
