@@ -25,7 +25,6 @@ class UserController extends Controller
     {
         $validated = $request->validated();
 
-        // Fixed: Use $validated (with a 'd') and hash the password properly
         $validated['password'] = Hash::make($validated['password']); 
 
         $user = User::create($validated);
