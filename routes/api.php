@@ -30,6 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/user/email/{id}', 'email')->name('user.email');
         Route::put('/user/password/{id}', 'password')->name('user.password');
         Route::delete('/user/{id}', 'destroy');
+        Route::put('/user/image/{id}', 'image')->name('user.image');
     
     });
 
