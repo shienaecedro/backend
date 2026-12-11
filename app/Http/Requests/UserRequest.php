@@ -29,6 +29,12 @@ class UserRequest extends FormRequest
                 'email' => 'required|string|email|max:255|unique:users',
                 'password' => 'required|string|min:8|confirmed',
             ];
+        } elseif(Route::is('user.login')) {
+            return [
+            'email' => 'required|string|email|max:255',
+            'password' => 'required|string|min:8',
+            ];
+
         } elseif(Route::is('user.update')) {
             return [
                 'name' => 'required|string|max:255',
@@ -40,6 +46,10 @@ class UserRequest extends FormRequest
         } elseif(Route::is('user.password')) {
             return [
                 'password' => 'required|string|min:8|confirmed',
+            ];
+        } elseif(Route::is('user.image')) {
+            return [ 
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             ];
         }
         return [];

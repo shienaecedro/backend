@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\UserRequest;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -25,7 +26,6 @@ class UserController extends Controller
     {
         $validated = $request->validated();
 
-        // Fixed: Use $validated (with a 'd') and hash the password properly
         $validated['password'] = Hash::make($validated['password']); 
 
         $user = User::create($validated);
@@ -36,7 +36,7 @@ class UserController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Request $request, string $id)
+    public function show(string $id)
     {
         return User::findOrFail($id);
     }
@@ -52,6 +52,26 @@ class UserController extends Controller
         $validated = $request->validated();
 
         $user->name = $validated['name'];
+
+        $user->save();
+
+        return $user;
+    }
+
+    /**
+     * Update image of the specified resource in storage.
+     */
+
+    public function image(UserRequest $request, string $id)
+    {
+    
+        $user = User::findOrFail($id); 
+
+        if (! is_null($user->image)) {
+            Storage::disk('public')->delete($user->image);
+        }
+
+        $user->image = $request->file('image')->store('images', 'public');
 
         $user->save();
 
