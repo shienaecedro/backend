@@ -47,7 +47,7 @@ class UserRequest extends FormRequest
             return [
                 'password' => 'required|string|min:8|confirmed',
             ];
-        } elseif(Route::is('user.image')) {
+        } elseif(Route::is('user.image') || Route::is('profile.image')) {
             return [ 
                 'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             ];
